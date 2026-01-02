@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw compile:*)",
+      "Bash(mvn compile:*)",
+      "Bash(powershell -Command \"Get-ChildItem ''C:\\Program Files\\JetBrains'' | Select-Object Name\")",
+      "Bash(powershell -Command \"& ''C:\\Program Files\\JetBrains\\IntelliJ IDEA 2022.1\\plugins\\maven\\lib\\maven3\\bin\\mvn.cmd'' -v\")",
+      "Bash(powershell -Command \"& ''C:\\Program Files\\JetBrains\\IntelliJ IDEA 2022.1\\plugins\\maven\\lib\\maven3\\bin\\mvn.cmd'' test\")",
+      "WebSearch",
+      "Bash(powershell -Command \"& ''C:\\Program Files\\JetBrains\\IntelliJ IDEA 2022.1\\plugins\\maven\\lib\\maven3\\bin\\mvn.cmd'' test -U\")",
+      "Bash(powershell -Command \"Get-ChildItem ''C:\\Users\\nazgu\\.jdks'' | Select-Object Name\")",
+      "Bash(powershell -Command \"$env:JAVA_HOME=''C:\\Users\\nazgu\\.jdks\\azul-21.0.8''; & ''C:\\Program Files\\JetBrains\\IntelliJ IDEA 2022.1\\plugins\\maven\\lib\\maven3\\bin\\mvn.cmd'' test\")",
+      "Bash(cmd /c \"set JAVA_HOME=C:\\Users\\nazgu\\.jdks\\azul-21.0.8 && \"\"C:\\Program Files\\JetBrains\\IntelliJ IDEA 2022.1\\plugins\\maven\\lib\\maven3\\bin\\mvn.cmd\"\" test\")",
+      "Bash(JAVA_HOME=\"C:/Users/nazgu/.jdks/azul-21.0.8\":*)",
+      "Bash(export JAVA_HOME)",
+      "Bash(\"C:/Program Files/JetBrains/IntelliJ IDEA 2022.1/plugins/maven/lib/maven3/bin/mvn\" test)",
+      "Bash(\"C:/Program Files/JetBrains/IntelliJ IDEA 2022.1/plugins/maven/lib/maven3/bin/mvn\" compile)",
+      "WebFetch(domain:www.baeldung.com)",
+      "Bash(cat:*)",
+      "Bash(\"C:/Program Files/JetBrains/IntelliJ IDEA 2022.1/plugins/maven/lib/maven3/bin/mvn\" package -DskipTests)",
+      "Bash(ls:*)",
+      "Bash(\"C:/Program Files/JetBrains/IntelliJ IDEA 2022.1/plugins/maven/lib/maven3/bin/mvn\" test -Dtest=McpServerE2ETest)",
+      "Bash(\"C:/Program Files/JetBrains/IntelliJ IDEA 2022.1/plugins/maven/lib/maven3/bin/mvn\" package -DskipTests -q)",
+      "Bash(docker build:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

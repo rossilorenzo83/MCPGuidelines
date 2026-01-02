@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: mcp-guidelines-server
+  main:
+    web-application-type: none
+    banner-mode: off
+  ai:
+    mcp:
+      server:
+        name: guidelines-server
+        version: 1.0.0
+        type: SYNC
+        stdio: true
+
+guidelines:
+  local:
+    enabled: true
+    base-path: classpath:guidelines
+  confluence:
+    enabled: false
+    # Configure these to enable Confluence integration:
+    # base-url: https://your-domain.atlassian.net
+    # space-key: DEV
+    # username: your-email@example.com
+    # api-token: ${CONFLUENCE_API_TOKEN}
+    # parent-page-id: 12345  # Optional: only fetch children of this page
+
+logging:
+  level:
+    org.example.mcpguidelines: INFO
+    org.springframework.ai.mcp: INFO
+  # Use stderr for MCP STDIO mode - stdout is reserved for JSON-RPC
+  config: classpath:logback-stdio.xml

@@ -1,0 +1,21 @@
+spring:
+  main:
+    web-application-type: none
+  ai:
+    mcp:
+      server:
+        name: test-guidelines-server
+        version: 1.0.0-test
+        type: SYNC
+        stdio: false
+
+guidelines:
+  local:
+    enabled: true
+    base-path: classpath:test-guidelines
+  confluence:
+    enabled: false
+
+logging:
+  level:
+    org.example.mcpguidelines: DEBUG

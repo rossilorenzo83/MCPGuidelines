@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!--
+    Logback configuration for MCP STDIO mode.
+    All logs must go to stderr because stdout is reserved for JSON-RPC messages.
+    -->
+
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="STDERR" />
+    </root>
+
+    <logger name="org.example.mcpguidelines" level="INFO" />
+    <logger name="org.springframework.ai.mcp" level="INFO" />
+</configuration>

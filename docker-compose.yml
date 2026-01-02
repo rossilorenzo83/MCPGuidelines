@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  mcp-guidelines:
+    build: .
+    image: mcp-guidelines-server:latest
+    container_name: mcp-guidelines
+    # STDIO mode - no ports needed
+    # Container is run via: docker run -i mcp-guidelines-server
+    stdin_open: true
+    # For development: mount local guidelines to update without rebuild
+    # volumes:
+    #   - ./src/main/resources/guidelines:/app/guidelines:ro
