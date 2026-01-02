@@ -22,7 +22,10 @@
       "Bash(\"C:/Program Files/JetBrains/IntelliJ IDEA 2022.1/plugins/maven/lib/maven3/bin/mvn\" test -Dtest=McpServerE2ETest)",
       "Bash(\"C:/Program Files/JetBrains/IntelliJ IDEA 2022.1/plugins/maven/lib/maven3/bin/mvn\" package -DskipTests -q)",
       "Bash(docker build:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git remote add:*)",
+      "Bash(git push:*)"
     ],
     "deny": [],
     "ask": []
