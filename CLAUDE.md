@@ -65,7 +65,8 @@ src/main/java/org/example/mcpguidelines/
 │   ├── GuidelinesProperties.java    # Configuration properties record
 │   └── McpResourceConfig.java       # Enables configuration properties
 ├── mcp/
-│   └── GuidelineResources.java      # MCP resource registrations bean
+│   ├── GuidelineResources.java      # MCP resource registrations bean
+│   └── GuidelineTools.java          # MCP tools (validation, search, recommendations)
 ├── model/
 │   └── Guideline.java               # Core domain record
 └── provider/
@@ -81,6 +82,16 @@ src/main/java/org/example/mcpguidelines/
 | `guidelines://list` | JSON list of all guidelines |
 | `guidelines://categories` | JSON list of categories |
 | `guidelines://{category}/{id}` | Single guideline content (Markdown) |
+
+### MCP Tools Exposed
+
+| Tool | Description |
+|------|-------------|
+| `validateDependencies` | Check if dependencies are allowed by guidelines |
+| `suggestLibrary` | Get recommended library for a purpose |
+| `getQuickRules` | Get relevant rules for a task context |
+| `validatePackageStructure` | Check if package follows Hexagonal Architecture |
+| `searchGuidelines` | Search guidelines by keyword or tag |
 
 ### Guideline Markdown Format
 

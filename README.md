@@ -240,7 +240,59 @@ Configure in your MCP settings:
 }
 ```
 
-## MCP Resources Exposed
+## MCP Tools
+
+The server exposes these tools that AI assistants can call to actively validate code and get recommendations:
+
+| Tool | Description |
+|------|-------------|
+| `validateDependencies` | Check if dependencies are allowed. Returns violations with alternatives. |
+| `suggestLibrary` | Get the recommended library for a purpose (e.g., "http client", "testing"). |
+| `getQuickRules` | Get relevant rules for a task (e.g., "creating a repository", "writing tests"). |
+| `validatePackageStructure` | Check if a Java package follows Hexagonal Architecture conventions. |
+| `searchGuidelines` | Search guidelines by keyword or tag. |
+
+### Example Tool Usage
+
+**Validate dependencies before adding them:**
+```
+AI: Let me check if these dependencies are allowed...
+→ validateDependencies(["lombok", "axios", "spring-boot-starter-web"])
+
+Result: 2 violations found
+- lombok: Use Java records and IDE generation instead
+- axios: Use native fetch with TanStack Query instead
+```
+
+**Get library recommendations:**
+```
+AI: What should I use for HTTP calls?
+→ suggestLibrary("http client")
+
+Result: Use Spring WebFlux WebClient for reactive HTTP calls
+```
+
+**Get quick rules for a task:**
+```
+AI: I'm creating a new repository class...
+→ getQuickRules("creating a repository")
+
+Result:
+- Repositories are SECONDARY ADAPTERS - place in adapter/out/persistence package
+- Define repository interface as outbound port in domain/port/out
+- Use Spring Data JPA for implementation
+- Each SCS owns its own database - never share tables across SCS
+```
+
+**Validate package structure:**
+```
+AI: Is this package name correct?
+→ validatePackageStructure("com.example.order.adapter.out.persistence")
+
+Result: Valid - "JPA repositories, database adapters. Implement outbound ports."
+```
+
+## MCP Resources
 
 Once connected, your AI assistant can access these resources:
 
@@ -403,7 +455,8 @@ src/main/java/org/example/mcpguidelines/
 │   ├── GuidelinesProperties.java    # Configuration properties
 │   └── McpResourceConfig.java       # Enables config properties
 ├── mcp/
-│   └── GuidelineResources.java      # MCP resource registrations
+│   ├── GuidelineResources.java      # MCP resource registrations
+│   └── GuidelineTools.java          # MCP tools (validation, search, etc.)
 ├── model/
 │   └── Guideline.java               # Core domain record
 └── provider/
