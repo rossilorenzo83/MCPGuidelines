@@ -24,8 +24,14 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run tests
-        run: mvn test -B
+      - name: Run unit tests
+        run: mvn test -B -Dtest='!**/e2e/**'
+
+      - name: Package JAR
+        run: mvn package -DskipTests -B
+
+      - name: Run E2E tests
+        run: mvn test -B -Dtest='**/e2e/**'
 
   build-and-push:
     needs: test
